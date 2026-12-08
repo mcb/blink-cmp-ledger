@@ -29,7 +29,7 @@ No `ledger` or `hledger` binary is needed: parsing is done in Lua.
 With `vim.pack`:
 
 ```lua
-vim.pack.add({ "https://github.com/<you>/blink-cmp-ledger" })
+vim.pack.add({ "https://github.com/mcb/blink-cmp-ledger" })
 ```
 
 Then register the source for the `ledger` filetype:
@@ -59,7 +59,7 @@ Pass them as `opts` in the provider config:
 | `threaded` | `true` | Parse in worker threads; `false` parses on the main thread |
 | `chunk_lines` | `20000` | Neovim 0.13+: buffer lines copied per event-loop turn |
 
-## How it stays fast
+## Technical details
 
 Parsing runs in libuv worker threads (`vim.uv.new_work`), so large journals
 don't block typing. Completion is answered from the last finished result right
